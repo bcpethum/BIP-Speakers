@@ -27,7 +27,7 @@ export default function Header() {
     <header className={`site-header${isCompact ? " is-compact" : ""}`}>
       <div className="nav-shell">
         <Link href="/" className="brand" aria-label="BIP Speakers home">
-          <span className="brand-mark"><span /></span>
+          <img className="brand-image" src="/logo_bip.png" alt="" />
           <strong>BIP Speakers</strong>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">

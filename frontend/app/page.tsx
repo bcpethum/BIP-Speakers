@@ -7,27 +7,31 @@ import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { apiGet, whatsappUrl } from "../lib/api";
-import type { HeroImage, Product } from "../types";
+import type { Product } from "../types";
+
+const heroImages = [
+  { src: "/Speaker_Coil.jpg", alt: "Speaker coil" },
+  { src: "/Speaker_Cone.jpg", alt: "Speaker cone" },
+  { src: "/Speaker_Spider.jpg", alt: "Speaker spider" },
+];
 
 export default function HomePage() {
-  const [heroes, setHeroes] = useState<HeroImage[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [heroIndex, setHeroIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    Promise.all([apiGet<HeroImage[]>("/hero-images"), apiGet<Product[]>("/products")])
-      .then(([heroData, productData]) => { setHeroes(heroData); setProducts(productData.slice(0, 3)); })
+    apiGet<Product[]>("/products")
+      .then((productData) => setProducts(productData.slice(0, 3)))
       .catch(() => setError("Unable to load products. Please try again."))
       .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
-    if (heroes.length < 2) return;
-    const timer = window.setInterval(() => setHeroIndex((current) => (current + 1) % heroes.length), 5000);
+    const timer = window.setInterval(() => setHeroIndex((current) => (current + 1) % heroImages.length), 5000);
     return () => window.clearInterval(timer);
-  }, [heroes]);
+  }, []);
 
   const orderMessage = (product: Product) =>
     `Hello BIP Speakers,\n\nI would like to order:\n\nProduct: ${product.name}\nPrice: ${product.currency} ${product.price.toFixed(2)}\n\nPlease confirm availability.`;
@@ -48,11 +52,9 @@ export default function HomePage() {
             <div className="button-row"><Link className="button primary" href="#shop">Shop parts <ArrowUpRight size={15} /></Link><Link className="button outline" href="/repair">Book a repair</Link></div>
           </motion.div>
           <motion.div className="hero-image-wrap" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65 }}>
-            {heroes.length > 0 ? (
-              <AnimatePresence mode="wait">
-                <motion.img key={heroes[heroIndex]?.id} src={heroes[heroIndex]?.url} alt={heroes[heroIndex]?.altText} initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.8 }} />
-              </AnimatePresence>
-            ) : <div className="hero-empty" aria-label="Speaker image loading">Loading speaker image...</div>}
+            <AnimatePresence mode="wait">
+              <motion.img key={heroImages[heroIndex].src} src={heroImages[heroIndex].src} alt={heroImages[heroIndex].alt} initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.8 }} />
+            </AnimatePresence>
           </motion.div>
         </section>
 

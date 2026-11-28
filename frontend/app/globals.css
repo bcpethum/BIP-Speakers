@@ -2,6 +2,7 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; color:var(--ink); background:#fff; font-family:var(--font-roboto), sans-serif; }
+main { background:radial-gradient(ellipse 75% 32% at 12% 8%, rgba(22,119,255,.14), transparent 100%),radial-gradient(ellipse 70% 34% at 88% 52%, rgba(22,119,255,.1), transparent 100%); }
 a { color:inherit; text-decoration:none; }
 button, input, textarea, select { font:inherit; }
 img { display:block; max-width:100%; }
@@ -11,6 +12,10 @@ img { display:block; max-width:100%; }
 .site-header.is-compact { height:64px; padding-top:4px; }
 .site-header.is-compact .nav-shell { width:min(1120px, calc(100% - 64px)); height:52px; box-shadow:0 4px 18px rgba(20,24,35,.12); }
 .brand { display:flex; align-items:center; gap:8px; font-size:12px; color:#1a2b4b; }
+.site-header .brand { gap:10px; font-size:18px; }
+.brand-image { width:42px; height:42px; object-fit:contain; flex:none; }
+.site-header.is-compact .brand-image { width:36px; height:36px; }
+.site-header.is-compact .brand { font-size:16px; }
 .brand-mark { width:19px; height:19px; border:2px solid #4c4f55; border-radius:50%; display:grid; place-items:center; }
 .brand-mark span { width:7px; height:7px; border:1.5px solid #4c4f55; border-radius:50%; }
 .desktop-nav { display:flex; align-items:center; gap:6px; margin:auto; font-size:14px; }
@@ -20,7 +25,8 @@ img { display:block; max-width:100%; }
 .desktop-nav a.nav-active { color:#fff; background:#2f82ef; }
 .header-actions { display:flex; align-items:center; gap:11px; }
 .icon-button, .menu-button { border:0; background:transparent; width:34px; height:34px; display:grid; place-items:center; cursor:pointer; }
-.whatsapp-button { height:48px; min-width:146px; border:0; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:9px; padding:0 18px; background:#07845f; color:#fff; font-size:16px; font-weight:700; white-space:nowrap; transition:min-width .25s ease,height .25s ease,padding .25s ease,font-size .25s ease; }
+.whatsapp-button { height:48px; min-width:146px; border:0; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:9px; padding:0 18px; background:#07845f; color:#fff; font-size:16px; font-weight:700; white-space:nowrap; box-shadow:0 0 14px rgba(7,132,95,.24); transition:min-width .25s ease,height .25s ease,padding .25s ease,font-size .25s ease,filter .2s ease,box-shadow .2s ease; }
+.whatsapp-button:hover { filter:brightness(1.12); box-shadow:0 0 20px rgba(7,132,95,.4); }
 .site-header.is-compact .whatsapp-button { height:38px; min-width:118px; padding:0 13px; font-size:13px; }
 .menu-button { display:none; }
 .mobile-nav { display:none; }
@@ -40,7 +46,7 @@ img { display:block; max-width:100%; }
 .button.outline { border:1px solid #191919; background:white; }
 .button:hover { transform:translateY(-2px); }
 .hero-image-wrap { width:100%; height:410px; border:1px solid #eceef2; border-radius:23px; background:#f4f5f7; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.hero-image-wrap img { width:78%; height:82%; object-fit:contain; filter:contrast(1.05); }
+.hero-image-wrap img { width:100%; height:100%; object-fit:cover; filter:contrast(1.05); }
 .hero-empty { color:#9298a5; font-size:16px; }
 .trusted { padding:12px 0 54px; }
 .trusted > p { font-size:11px; letter-spacing:.1em; color:#6d7280; margin:0 0 22px; }
@@ -81,17 +87,18 @@ img { display:block; max-width:100%; }
 .cta-section h2 { font-size:38px; margin:18px 0 10px; }
 .cta-section > p:not(.section-kicker) { color:#747a87; font-size:16px; }
 .button-row.centered { margin-top:18px; }
-.footer { background:#080808; color:#fff; min-height:310px; }
-.footer-main { min-height:242px; display:flex; justify-content:space-between; align-items:flex-start; padding-top:58px; }
+.footer { background:#080808; color:#fff; min-height:370px; }
+.footer-main { min-height:286px; display:flex; justify-content:space-between; align-items:flex-start; padding-top:64px; padding-bottom:40px; }
 .footer-brand { color:#b8bbc2; }
-.footer-logo { color:#fff; margin-bottom:26px; }
+.footer-logo { color:#fff; margin-bottom:28px; font-size:22px; gap:12px; }
+.footer-logo .brand-image { width:54px; height:54px; }
 .footer-logo .brand-mark, .footer-logo .brand-mark span { border-color:#aaa; }
-.footer-brand p { font-size:11px; margin:8px 0; }
+.footer-brand p { font-size:14px; margin:10px 0; }
 .footer-links { display:flex; gap:130px; padding-right:30px; }
-.footer-links div { display:flex; flex-direction:column; gap:12px; min-width:130px; }
-.footer-links h3 { color:#fff; font-size:10px; margin:0 0 6px; }
-.footer-links a { color:#aaaeb6; font-size:10px; }
-.footer-bottom { height:68px; border-top:1px solid #181818; display:flex; align-items:center; justify-content:space-between; color:#777b82; font-size:9px; }
+.footer-links div { display:flex; flex-direction:column; gap:14px; min-width:140px; }
+.footer-links h3 { color:#fff; font-size:14px; margin:0 0 8px; }
+.footer-links a { color:#aaaeb6; font-size:14px; }
+.footer-bottom { height:84px; border-top:1px solid #181818; display:flex; align-items:center; justify-content:space-between; color:#9a9da4; font-size:12px; }
 .footer-bottom div { display:flex; gap:28px; }
 @media (max-width:900px) {
   .container { width:min(100% - 40px,1280px); }
@@ -140,7 +147,7 @@ img { display:block; max-width:100%; }
   .footer-main { display:block; padding-top:45px; padding-bottom:35px; }
   .footer-links { margin-top:42px; justify-content:space-between; padding:0; }
   .footer-links div { min-width:auto; }
-  .footer-bottom { height:75px; align-items:flex-start; padding-top:18px; }
+  .footer-bottom { height:84px; align-items:flex-start; padding-top:20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } .hero-description-track { width:100%; white-space:normal; animation:none; } .hero-description-track span:first-child { white-space:normal; } .hero-description-track span:last-child { display:none; } }
 
