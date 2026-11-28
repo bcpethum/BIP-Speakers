@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { apiGet, whatsappUrl } from "../lib/api";
+import { apiGet, productImageUrl, whatsappUrl } from "../lib/api";
 import type { Product } from "../types";
 
 const heroImages = [
@@ -93,7 +93,7 @@ export default function HomePage() {
               <div className="product-grid">
                 {products.map((product) => (
                   <motion.article className="product-card" key={product.id} whileHover={{ y: -5 }}>
-                    <Link href={`/products/${product.slug}`} className="product-image"><img src={product.image} alt={product.name} /></Link>
+                    <Link href={`/products/${product.slug}`} className="product-image"><img src={productImageUrl(product.image)} alt={product.name} /></Link>
                     <h3><Link href={`/products/${product.slug}`}>{product.name}</Link></h3>
                     <p>{product.shortDescription}</p>
                     <strong>{product.currency} {product.price.toFixed(2)}</strong>

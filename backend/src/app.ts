@@ -120,7 +120,7 @@ async function uniqueProductSlug(name:string){
 }
 
 app.post("/api/admin/hero-images",requireAdmin,upload.single("image"),async(req,res,next)=>{
- try{if(!req.file)return res.status(400).json({success:false,message:"Image is required"});const body=z.object({altText:z.string().optional(),sortOrder:z.coerce.number().optional(),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const image=await prisma.heroImage.create({data:{url:`${process.env.BACKEND_URL||`http://localhost:${process.env.PORT||5000}`}/uploads/${req.file.filename}`,altText:body.altText||"",sortOrder:body.sortOrder||0,isActive:body.isActive!== "false"}});res.status(201).json(ok(image));}catch(e){next(e);}
+ try{if(!req.file)return res.status(400).json({success:false,message:"Image is required"});const body=z.object({altText:z.string().optional(),sortOrder:z.coerce.number().optional(),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const image=await prisma.heroImage.create({data:{url:`/uploads/${req.file.filename}`,altText:body.altText||"",sortOrder:body.sortOrder||0,isActive:body.isActive!== "false"}});res.status(201).json(ok(image));}catch(e){next(e);}
 });
 
 app.put("/api/admin/hero-images/:id",requireAdmin,async(req,res,next)=>{
@@ -136,7 +136,7 @@ app.delete("/api/admin/hero-images/:id",requireAdmin,async(req,res,next)=>{
 });
 
 app.post("/api/admin/products",requireAdmin,upload.single("image"),async(req,res,next)=>{
- try{const body=z.object({name:z.string().min(2),description:z.string().optional(),shortDescription:z.string().min(3),price:z.coerce.number().positive(),currency:z.string().default("LKR"),stock:z.coerce.number().int().nonnegative().default(0),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const image=req.file?`${process.env.BACKEND_URL||`http://localhost:${process.env.PORT||5000}`}/uploads/${req.file.filename}`:"";const product=await prisma.product.create({data:{name:body.name,slug:await uniqueProductSlug(body.name),description:body.description||body.shortDescription,shortDescription:body.shortDescription,price:body.price,currency:body.currency,category:"General",specifications:{},stock:body.stock,image,isActive:body.isActive!== "false"}});res.status(201).json(ok(serializeProduct(product)));}catch(e){next(e);}
+ try{const body=z.object({name:z.string().min(2),description:z.string().optional(),shortDescription:z.string().min(3),price:z.coerce.number().positive(),currency:z.string().default("LKR"),stock:z.coerce.number().int().nonnegative().default(0),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const image=req.file?`/uploads/${req.file.filename}`:"";const product=await prisma.product.create({data:{name:body.name,slug:await uniqueProductSlug(body.name),description:body.description||body.shortDescription,shortDescription:body.shortDescription,price:body.price,currency:body.currency,category:"General",specifications:{},stock:body.stock,image,isActive:body.isActive!== "false"}});res.status(201).json(ok(serializeProduct(product)));}catch(e){next(e);}
 });
 
 app.delete("/api/admin/products/:id",requireAdmin,async(req,res,next)=>{
@@ -162,7 +162,7 @@ app.delete("/api/admin/products/:id",requireAdmin,async(req,res,next)=>{
 app.put("/api/admin/products/:id",requireAdmin,upload.single("image"),async(req,res,next)=>{
  const productId=req.params.id;
  if(typeof productId!=="string")return res.status(400).json({success:false,message:"Invalid product ID"});
- try{const body=z.object({name:z.string().optional(),slug:z.string().optional(),description:z.string().optional(),shortDescription:z.string().optional(),price:z.coerce.number().positive().optional(),currency:z.string().optional(),category:z.string().optional(),specifications:z.string().optional(),stock:z.coerce.number().int().nonnegative().optional(),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const data:any={...body};if(body.isActive)data.isActive=body.isActive==="true";if(body.specifications)data.specifications=JSON.parse(body.specifications);if(req.file)data.image=`${process.env.BACKEND_URL||`http://localhost:${process.env.PORT||5000}`}/uploads/${req.file.filename}`;const product=await prisma.product.update({where:{id:productId},data});res.json(ok(serializeProduct(product)));}catch(e){next(e);}
+ try{const body=z.object({name:z.string().optional(),slug:z.string().optional(),description:z.string().optional(),shortDescription:z.string().optional(),price:z.coerce.number().positive().optional(),currency:z.string().optional(),category:z.string().optional(),specifications:z.string().optional(),stock:z.coerce.number().int().nonnegative().optional(),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const data:any={...body};if(body.isActive)data.isActive=body.isActive==="true";if(body.specifications)data.specifications=JSON.parse(body.specifications);if(req.file)data.image=`/uploads/${req.file.filename}`;const product=await prisma.product.update({where:{id:productId},data});res.json(ok(serializeProduct(product)));}catch(e){next(e);}
 });
 
 app.get("/api/admin/orders",requireAdmin,async(_req,res,next)=>{try{res.json(ok(await prisma.order.findMany({include:{items:true},orderBy:{createdAt:"desc"}})));}catch(e){next(e);}});

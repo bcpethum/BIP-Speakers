@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { API_URL } from "../../../lib/api";
+import { API_URL, productImageUrl } from "../../../lib/api";
 import type { Product } from "../../../types";
 
 type ProductForm = Pick<Product, "name" | "shortDescription" | "description" | "price" | "currency" | "stock" | "image" | "isActive">;
@@ -188,7 +188,7 @@ export default function AdminProducts() {
 						setImagePreview(selectedImage ? URL.createObjectURL(selectedImage) : null);
 					}} required={!editingId} /></label>
 					<label>Status<select value={String(form.isActive)} onChange={(event) => setForm({ ...form, isActive: event.target.value === "true" })}><option value="true">Active</option><option value="false">Inactive</option></select></label>
-					{(imagePreview || form.image) && <div className="admin-product-preview"><img src={imagePreview || form.image} alt="Product preview" /></div>}
+					{(imagePreview || form.image) && <div className="admin-product-preview"><img src={productImageUrl(imagePreview || form.image)} alt="Product preview" /></div>}
 					{error && <p className="admin-form-message error">{error}</p>}
 					{notice && <p className="admin-form-message success">{notice}</p>}
 					<div className="admin-product-actions">
@@ -206,7 +206,7 @@ export default function AdminProducts() {
 					<div className="admin-table admin-product-table">
 						<div><strong>Image</strong><strong>Product</strong><strong>Stock</strong><strong>Price</strong><strong>Status</strong><strong>Action</strong></div>
 						{products.map((product) => <div key={product.id}>
-							<img src={product.image} alt="" />
+							<img src={productImageUrl(product.image)} alt="" />
 							<span>{product.name}</span>
 							<span>{product.stock}</span>
 							<span>{product.currency} {product.price}</span>
