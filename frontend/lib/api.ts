@@ -7,7 +7,8 @@ export async function apiGet<T>(path: string): Promise<T> {
   return body.data as T;
 }
 
-export function whatsappUrl(message: string) {
+export function whatsappUrl(message?: string) {
   const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  const url = `https://wa.me/${number}`;
+  return message ? `${url}?text=${encodeURIComponent(message)}` : url;
 }

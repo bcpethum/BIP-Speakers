@@ -9,6 +9,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { sendContactEmail } from "./contact-email";
 
 export const prisma = new PrismaClient();
 export const app = express();
@@ -45,7 +46,17 @@ app.get("/api/products/slug/:slug",async(req,res,next)=>{
 
 const contactSchema=z.object({name:z.string().min(2),phone:z.string().min(6),email:z.string().email().optional().or(z.literal("")),message:z.string().min(3)});
 app.post("/api/contact",async(req,res,next)=>{
- try{const body=contactSchema.parse(req.body);await prisma.contactMessage.create({data:{...body,email:body.email||null}});res.status(201).json(ok({message:"Message received"}));}catch(e){next(e);}
+ try{
+  const body=contactSchema.parse(req.body);
+  await prisma.contactMessage.create({data:{...body,email:body.email||null}});
+  try{
+   await sendContactEmail(body);
+  }catch(emailError){
+   console.error("Contact email delivery failed:",emailError instanceof Error?emailError.message:emailError);
+   return res.status(502).json({success:false,message:"Your message was saved, but the email notification could not be sent. Please contact us directly."});
+  }
+  res.status(201).json(ok({message:"Message received"}));
+ }catch(e){next(e);}
 });
 
 const repairSchema=z.object({name:z.string().min(2),phone:z.string().min(6),email:z.string().email().optional().or(z.literal("")),speakerModel:z.string().min(2),problem:z.string().min(3),message:z.string().optional()});
@@ -99,6 +110,26 @@ app.delete("/api/admin/hero-images/:id",requireAdmin,async(req,res,next)=>{
 
 app.post("/api/admin/products",requireAdmin,upload.single("image"),async(req,res,next)=>{
  try{const body=z.object({name:z.string().min(2),description:z.string().optional(),shortDescription:z.string().min(3),price:z.coerce.number().positive(),currency:z.string().default("LKR"),stock:z.coerce.number().int().nonnegative().default(0),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const image=req.file?`${process.env.BACKEND_URL||`http://localhost:${process.env.PORT||5000}`}/uploads/${req.file.filename}`:"";const product=await prisma.product.create({data:{name:body.name,slug:await uniqueProductSlug(body.name),description:body.description||body.shortDescription,shortDescription:body.shortDescription,price:body.price,currency:body.currency,category:"General",specifications:{},stock:body.stock,image,isActive:body.isActive!== "false"}});res.status(201).json(ok(serializeProduct(product)));}catch(e){next(e);}
+});
+
+app.delete("/api/admin/products/:id",requireAdmin,async(req,res,next)=>{
+ const productId=req.params.id;
+ if(typeof productId!=="string")return res.status(400).json({success:false,message:"Invalid product ID"});
+ try{
+  const result=await prisma.$transaction(async(tx)=>{
+   const product=await tx.product.findUnique({where:{id:productId},select:{id:true}});
+   if(!product)return null;
+   const orderItemCount=await tx.orderItem.count({where:{productId:product.id}});
+   if(orderItemCount>0){
+    await tx.product.update({where:{id:product.id},data:{isActive:false}});
+    return {deleted:false,deactivated:true};
+   }
+   await tx.product.delete({where:{id:product.id}});
+   return {deleted:true,deactivated:false};
+  });
+  if(!result)return res.status(404).json({success:false,message:"Product not found"});
+  res.json(ok(result));
+ }catch(e){next(e);}
 });
 
 app.put("/api/admin/products/:id",requireAdmin,upload.single("image"),async(req,res,next)=>{

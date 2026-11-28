@@ -26,8 +26,12 @@ export default function AdminProducts() {
 	const [imagePreview, setImagePreview] = useState<string | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
+	const [deletingId, setDeletingId] = useState<string | null>(null);
 	const [error, setError] = useState("");
 	const [notice, setNotice] = useState("");
+	const [deleteError, setDeleteError] = useState("");
+	const [deleteNotice, setDeleteNotice] = useState("");
+	const [productToDelete, setProductToDelete] = useState<Product | null>(null);
 
 	useEffect(() => {
 		const storedToken = localStorage.getItem("bip_admin_token");
@@ -132,6 +136,36 @@ export default function AdminProducts() {
 		}
 	}
 
+	async function deleteProduct(product: Product) {
+		if (!token) return;
+		setDeletingId(product.id);
+		setDeleteError("");
+		setDeleteNotice("");
+		try {
+			const response = await fetch(`${API_URL}/admin/products/${product.id}`, {
+				method: "DELETE",
+				headers: { Authorization: `Bearer ${token}` },
+			});
+			const body = await response.json();
+			if (response.status === 401) {
+				localStorage.removeItem("bip_admin_token");
+				window.location.href = "/admin/login";
+				return;
+			}
+			if (!response.ok) throw new Error(body.message || "Unable to delete product");
+			if (editingId === product.id) resetForm();
+			setDeleteNotice(body.data.deactivated
+				? `${product.name} has order history and was deactivated instead.`
+				: `${product.name} was deleted.`);
+			setProductToDelete(null);
+			await loadProducts(token);
+		} catch (deleteError) {
+			setDeleteError(deleteError instanceof Error ? deleteError.message : "Unable to delete product");
+		} finally {
+			setDeletingId(null);
+		}
+	}
+
 	return (
 		<main className="admin-simple admin-products">
 			<div className="admin-top">
@@ -166,6 +200,8 @@ export default function AdminProducts() {
 
 			<section className="admin-product-list">
 				<h2>Items</h2>
+				{deleteError && <p className="admin-form-message error" role="alert">{deleteError}</p>}
+				{deleteNotice && <p className="admin-form-message success" role="status">{deleteNotice}</p>}
 				{loading ? <p>Loading items...</p> : products.length === 0 ? <p>No items yet.</p> : (
 					<div className="admin-table admin-product-table">
 						<div><strong>Image</strong><strong>Product</strong><strong>Stock</strong><strong>Price</strong><strong>Status</strong><strong>Action</strong></div>
@@ -175,11 +211,35 @@ export default function AdminProducts() {
 							<span>{product.stock}</span>
 							<span>{product.currency} {product.price}</span>
 							<span>{product.isActive ? "Active" : "Inactive"}</span>
-							<button type="button" onClick={() => startEditing(product)}>Edit</button>
+							<div className="admin-item-actions">
+								<button type="button" onClick={() => startEditing(product)}>Edit</button>
+								<button className="delete-button" type="button" onClick={() => { setDeleteError(""); setProductToDelete(product); }} disabled={deletingId !== null}>
+									Delete
+								</button>
+							</div>
 						</div>)}
 					</div>
 				)}
 			</section>
+			{productToDelete && (
+				<div className="admin-dialog-backdrop" onMouseDown={(event) => {
+					if (event.target === event.currentTarget && deletingId === null) setProductToDelete(null);
+				}}>
+					<section className="admin-delete-dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description">
+						<h2 id="delete-dialog-title">Delete item?</h2>
+						<p id="delete-dialog-description">
+							Delete <strong>{productToDelete.name}</strong>? Items with order history will be deactivated to preserve past orders.
+						</p>
+						{deleteError && <p className="admin-form-message error" role="alert">{deleteError}</p>}
+						<div className="admin-dialog-actions">
+							<button type="button" className="dialog-cancel-button" onClick={() => setProductToDelete(null)} disabled={deletingId !== null}>Cancel</button>
+							<button type="button" className="dialog-delete-button" onClick={() => void deleteProduct(productToDelete)} disabled={deletingId !== null}>
+								{deletingId === productToDelete.id ? "Deleting..." : "Delete"}
+							</button>
+						</div>
+					</section>
+				</div>
+			)}
 		</main>
 	);
 }

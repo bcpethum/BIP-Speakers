@@ -11,7 +11,7 @@ A full-stack speaker-parts and repair storefront built with Next.js and Express.
 ## Setup
 
 1. Install PostgreSQL and create a database named `bip_speakers`.
-2. Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL`, `JWT_SECRET`, and admin credentials.
+2. Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL`, `JWT_SECRET`, admin credentials, and SMTP settings. The SMTP settings must be in `backend/.env` (not the frontend environment file); for Gmail, use a Google App Password rather than your regular password. Contact form submissions are emailed to `CONTACT_EMAIL`.
 3. Copy `frontend/.env.example` to `frontend/.env.local`.
 4. Install dependencies:
    ```bash
@@ -26,6 +26,11 @@ A full-stack speaker-parts and repair storefront built with Next.js and Express.
    npm run prisma:migrate --prefix backend
    npm run prisma:seed --prefix backend
    ```
+   To update the existing admin login after changing `ADMIN_EMAIL` or `ADMIN_PASSWORD` in `backend/.env`, run:
+   ```bash
+   npm run admin:sync --prefix backend
+   ```
+   This updates only the administrator credentials and does not reset products or hero images.
 6. Start each application in a separate terminal from the project root:
    ```bash
    npm run dev:backend

@@ -4,6 +4,7 @@ import { Menu, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { whatsappUrl } from "../lib/api";
 
 export default function Header() {
   const pathname = usePathname();
@@ -36,7 +37,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="whatsapp-button" href="https://wa.me/" target="_blank" rel="noreferrer">
+          <a className="whatsapp-button" href={whatsappUrl()} target="_blank" rel="noreferrer">
             <MessageCircle size={20} aria-hidden="true" /> WhatsApp
           </a>
           <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
