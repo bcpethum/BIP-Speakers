@@ -1,7 +1,7 @@
 :root { --blue:#1677ff; --green:#48c95c; --ink:#111111; --muted:#697080; --line:#e7e9ee; --soft:#f7f7f8; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { margin:0; color:var(--ink); background:#fff; font-family:var(--font-roboto), sans-serif; }
+body { margin:0; color:var(--ink); background:#fff; font-family:Roboto, Arial, Helvetica, sans-serif; }
 main { background:radial-gradient(ellipse 75% 32% at 12% 8%, rgba(22,119,255,.14), transparent 100%),radial-gradient(ellipse 70% 34% at 88% 52%, rgba(22,119,255,.1), transparent 100%); }
 a { color:inherit; text-decoration:none; }
 button, input, textarea, select { font:inherit; }
