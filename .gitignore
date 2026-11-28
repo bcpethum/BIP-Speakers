@@ -1,0 +1,22 @@
+# Local environment files; keep example templates in version control.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies and generated build output.
+node_modules/
+.next/
+.next-dev/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Uploaded user content.
+uploads/
+
+# Local tooling and operating-system files.
+.vercel/
+.DS_Store
+Thumbs.db
+npm-debug.log*

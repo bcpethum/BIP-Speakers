@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Admin {
+ id String @id @default(uuid())
+ email String @unique
+ password String
+ name String?
+ role String @default("ADMIN")
+ createdAt DateTime @default(now())
+}
+
+model Product {
+ id String @id @default(uuid())
+ name String
+ slug String @unique
+ description String
+ shortDescription String
+ price Decimal @db.Decimal(10,2)
+ currency String @default("LKR")
+ category String
+ specifications Json @default("{}")
+ stock Int @default(0)
+ image String
+ additionalImages Json @default("[]")
+ isActive Boolean @default(true)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([category])
+ @@index([isActive])
+ orderItems OrderItem[]
+}
+
+model HeroImage {
+ id String @id @default(uuid())
+ url String
+ altText String @default("")
+ sortOrder Int @default(0)
+ isActive Boolean @default(true)
+ createdAt DateTime @default(now())
+ @@index([isActive,sortOrder])
+}
+
+model Order {
+ id String @id @default(uuid())
+ customerName String?
+ customerPhone String?
+ status String @default("PENDING")
+ total Decimal @db.Decimal(10,2)
+ createdAt DateTime @default(now())
+ items OrderItem[]
+}
+
+model OrderItem {
+ id String @id @default(uuid())
+ orderId String
+ productId String
+ quantity Int @default(1)
+ price Decimal @db.Decimal(10,2)
+ order Order @relation(fields:[orderId],references:[id],onDelete:Cascade)
+ product Product @relation(fields:[productId],references:[id])
+}
+
+model RepairRequest {
+ id String @id @default(uuid())
+ name String
+ phone String
+ email String?
+ speakerModel String
+ problem String
+ message String?
+ imageUrl String?
+ status String @default("NEW")
+ createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+ id String @id @default(uuid())
+ name String
+ phone String
+ email String?
+ message String
+ createdAt DateTime @default(now())
+}
