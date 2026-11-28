@@ -46,7 +46,7 @@ For convenience, `npm run dev` still starts both applications together.
 
 Open `/admin/login`. To create or change admin credentials, run `npm run admin:reset --prefix backend` from an interactive terminal while the backend environment points to the intended database.
 
-The admin dashboard manages dashboard statistics, products, hero images, repair requests, orders, and settings. Uploads are written to `backend/uploads` and stored as URLs in PostgreSQL.
+The admin dashboard manages dashboard statistics, products, hero images, repair requests, orders, and settings. Uploads are written to `backend/uploads`; PostgreSQL stores relative `/uploads/...` paths that the frontend resolves against the configured backend API.
 
 ## API
 
@@ -81,10 +81,9 @@ npm run start --prefix frontend
    - **Start Command:** `npm run start`
    - **Health Check Path:** `/api/health`
    - **Pre-Deploy Command:** `npx prisma migrate deploy` (if available on your Render plan). This applies committed migrations to Neon.
-3. Add these environment variables in Render. Use Render's generated service URL for `BACKEND_URL` and the deployed frontend's origin for `FRONTEND_URL` (origin only, without a path):
+3. Add these environment variables in Render. Set `FRONTEND_URL` to the deployed frontend's origin (origin only, without a path):
    - `DATABASE_URL`, `DIRECT_URL`
    - `JWT_SECRET` (generate a long, random secret)
-   - `BACKEND_URL`, `FRONTEND_URL`
    - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `CONTACT_EMAIL` (if contact emails are required)
    - Render supplies `PORT`; do not hard-code it.
 4. After the first deployment, run `npm run admin:reset` in an interactive Render Shell (or from a secure local terminal configured for the production database) to create the admin account. Do not run `npm run prisma:seed` on production: it deletes and recreates the product and hero-image records.
