@@ -1,12 +1,8 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
 
 const prisma=new PrismaClient();
 async function main(){
- const email=process.env.ADMIN_EMAIL||"admin@example.com";
- const password=process.env.ADMIN_PASSWORD||"change-this-password";
- await prisma.admin.upsert({where:{email},update:{},create:{email,password:await bcrypt.hash(password,12),name:"Administrator"}});
  await prisma.heroImage.deleteMany();
  await prisma.heroImage.createMany({data:[
   {url:"https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=90",altText:"Large black speaker driver",sortOrder:1,isActive:true},

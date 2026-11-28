@@ -7,8 +7,9 @@
     "start":"node dist/server.js",
     "prisma:generate":"prisma generate",
     "prisma:migrate":"prisma migrate dev",
+    "prisma:deploy":"prisma migrate deploy",
     "prisma:seed":"tsx prisma/seed.ts",
-    "admin:sync":"tsx prisma/sync-admin.ts"
+    "admin:reset":"tsx prisma/reset-admin.ts"
   },
   "dependencies":{
     "@prisma/client":"^6.2.1",

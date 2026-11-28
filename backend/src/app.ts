@@ -80,6 +80,29 @@ app.get("/api/auth/me",requireAdmin,async(req,res,next)=>{
 
 app.post("/api/auth/logout",(_req,res)=>res.json(ok({loggedOut:true})));
 
+app.put("/api/admin/settings/password",requireAdmin,async(req,res,next)=>{
+ try{
+  const body=z.object({
+   currentPassword:z.string().min(1),
+   newPassword:z.string().min(8),
+  }).parse(req.body);
+  const adminId=(req as any).admin.sub;
+  const admin=await prisma.admin.findUnique({where:{id:adminId}});
+  if(!admin)return res.status(404).json({success:false,message:"Admin account not found"});
+  if(!(await bcrypt.compare(body.currentPassword,admin.password))){
+   return res.status(400).json({success:false,message:"Current password is incorrect"});
+  }
+  if(await bcrypt.compare(body.newPassword,admin.password)){
+   return res.status(400).json({success:false,message:"New password must be different from the current password"});
+  }
+  await prisma.admin.update({
+   where:{id:admin.id},
+   data:{password:await bcrypt.hash(body.newPassword,12)},
+  });
+  res.json(ok({message:"Password updated"}));
+ }catch(e){next(e);}
+});
+
 app.get("/api/admin/dashboard",requireAdmin,async(_req,res,next)=>{
  try{const [products,activeProducts,heroes,pendingOrders,repairs,messages]=await Promise.all([prisma.product.count(),prisma.product.count({where:{isActive:true}}),prisma.heroImage.count(),prisma.order.count({where:{status:"PENDING"}}),prisma.repairRequest.count({where:{status:"NEW"}}),prisma.contactMessage.count()]);res.json(ok({products,activeProducts,heroes,pendingOrders,repairs,messages}));}catch(e){next(e);}
 });
@@ -101,11 +124,15 @@ app.post("/api/admin/hero-images",requireAdmin,upload.single("image"),async(req,
 });
 
 app.put("/api/admin/hero-images/:id",requireAdmin,async(req,res,next)=>{
- try{const body=z.object({altText:z.string().optional(),sortOrder:z.number().optional(),isActive:z.boolean().optional()}).parse(req.body);const image=await prisma.heroImage.update({where:{id:req.params.id},data:body});res.json(ok(image));}catch(e){next(e);}
+ const imageId=req.params.id;
+ if(typeof imageId!=="string")return res.status(400).json({success:false,message:"Invalid image ID"});
+ try{const body=z.object({altText:z.string().optional(),sortOrder:z.number().optional(),isActive:z.boolean().optional()}).parse(req.body);const image=await prisma.heroImage.update({where:{id:imageId},data:body});res.json(ok(image));}catch(e){next(e);}
 });
 
 app.delete("/api/admin/hero-images/:id",requireAdmin,async(req,res,next)=>{
- try{await prisma.heroImage.delete({where:{id:req.params.id}});res.json(ok({deleted:true}));}catch(e){next(e);}
+ const imageId=req.params.id;
+ if(typeof imageId!=="string")return res.status(400).json({success:false,message:"Invalid image ID"});
+ try{await prisma.heroImage.delete({where:{id:imageId}});res.json(ok({deleted:true}));}catch(e){next(e);}
 });
 
 app.post("/api/admin/products",requireAdmin,upload.single("image"),async(req,res,next)=>{
@@ -133,7 +160,9 @@ app.delete("/api/admin/products/:id",requireAdmin,async(req,res,next)=>{
 });
 
 app.put("/api/admin/products/:id",requireAdmin,upload.single("image"),async(req,res,next)=>{
- try{const body=z.object({name:z.string().optional(),slug:z.string().optional(),description:z.string().optional(),shortDescription:z.string().optional(),price:z.coerce.number().positive().optional(),currency:z.string().optional(),category:z.string().optional(),specifications:z.string().optional(),stock:z.coerce.number().int().nonnegative().optional(),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const data:any={...body};if(body.isActive)data.isActive=body.isActive==="true";if(body.specifications)data.specifications=JSON.parse(body.specifications);if(req.file)data.image=`${process.env.BACKEND_URL||`http://localhost:${process.env.PORT||5000}`}/uploads/${req.file.filename}`;const product=await prisma.product.update({where:{id:req.params.id},data});res.json(ok(serializeProduct(product)));}catch(e){next(e);}
+ const productId=req.params.id;
+ if(typeof productId!=="string")return res.status(400).json({success:false,message:"Invalid product ID"});
+ try{const body=z.object({name:z.string().optional(),slug:z.string().optional(),description:z.string().optional(),shortDescription:z.string().optional(),price:z.coerce.number().positive().optional(),currency:z.string().optional(),category:z.string().optional(),specifications:z.string().optional(),stock:z.coerce.number().int().nonnegative().optional(),isActive:z.enum(["true","false"]).optional()}).parse(req.body);const data:any={...body};if(body.isActive)data.isActive=body.isActive==="true";if(body.specifications)data.specifications=JSON.parse(body.specifications);if(req.file)data.image=`${process.env.BACKEND_URL||`http://localhost:${process.env.PORT||5000}`}/uploads/${req.file.filename}`;const product=await prisma.product.update({where:{id:productId},data});res.json(ok(serializeProduct(product)));}catch(e){next(e);}
 });
 
 app.get("/api/admin/orders",requireAdmin,async(_req,res,next)=>{try{res.json(ok(await prisma.order.findMany({include:{items:true},orderBy:{createdAt:"desc"}})));}catch(e){next(e);}});
