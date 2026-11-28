@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, MessageCircle, Search, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -36,7 +36,6 @@ export default function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <button className="icon-button" aria-label="Search"><Search size={17} /></button>
           <a className="whatsapp-button" href="https://wa.me/" target="_blank" rel="noreferrer">
             <MessageCircle size={20} aria-hidden="true" /> WhatsApp
           </a>

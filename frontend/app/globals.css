@@ -45,8 +45,8 @@ img { display:block; max-width:100%; }
 .button.primary { border:1px solid #2e7fec; background:#2e7fec; color:white; }
 .button.outline { border:1px solid #191919; background:white; }
 .button:hover { transform:translateY(-2px); }
-.hero-image-wrap { width:100%; height:410px; border:1px solid #eceef2; border-radius:23px; background:#f4f5f7; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.hero-image-wrap img { width:100%; height:100%; object-fit:cover; filter:contrast(1.05); }
+.hero-image-wrap { position:relative; width:100%; height:410px; border:1px solid #eceef2; border-radius:23px; background:#f4f5f7; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.hero-image-wrap img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.05); }
 .hero-empty { color:#9298a5; font-size:16px; }
 .trusted { padding:12px 0 54px; }
 .trusted > p { font-size:11px; letter-spacing:.1em; color:#6d7280; margin:0 0 22px; }
@@ -87,6 +87,14 @@ img { display:block; max-width:100%; }
 .cta-section h2 { font-size:38px; margin:18px 0 10px; }
 .cta-section > p:not(.section-kicker) { color:#747a87; font-size:16px; }
 .button-row.centered { margin-top:18px; }
+.connect-section { padding:0 0 80px; text-align:center; }
+.connect-section h2 { font-size:36px; letter-spacing:-1.5px; margin:10px 0 8px; }
+.connect-buttons { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; margin-top:28px; }
+.connect-button { min-height:58px; min-width:220px; display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:0 22px; border-radius:999px; color:#fff; font-size:16px; font-weight:700; box-shadow:0 6px 18px rgba(20,24,35,.12); transition:transform .2s ease,filter .2s ease,box-shadow .2s ease; }
+.connect-button:hover { transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 9px 22px rgba(20,24,35,.18); }
+.connect-button svg { width:24px; height:24px; fill:currentColor; flex:none; }
+.facebook-button { background:#1877f2; }
+.whatsapp-connect-button { background:#07845f; }
 .footer { background:#080808; color:#fff; min-height:370px; }
 .footer-main { min-height:286px; display:flex; justify-content:space-between; align-items:flex-start; padding-top:64px; padding-bottom:40px; }
 .footer-brand { color:#b8bbc2; }
