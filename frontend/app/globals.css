@@ -165,6 +165,20 @@ img { display:block; max-width:100%; }
 .inner-hero { padding-top:90px; padding-bottom:70px; }
 .inner-hero h1 { font-size:58px; line-height:1.05; letter-spacing:-3px; margin:12px 0 20px; }
 .inner-hero > p:last-child { max-width:630px; color:var(--muted); line-height:1.7; }
+.about-hero { position:relative; display:flex; flex-direction:column; align-items:center; padding-top:86px; padding-bottom:76px; text-align:center; isolation:isolate; }
+.about-hero:before { content:""; position:absolute; z-index:-1; width:min(820px,90%); height:360px; top:12px; left:50%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(ellipse,rgba(22,119,255,.13),transparent 70%); pointer-events:none; }
+.about-sinhala h1,.about-sinhala-copy,.about-sinhala-cta { font-family:"Noto Sans Sinhala",Roboto,Arial,sans-serif; }
+.about-sinhala h1 { max-width:980px; margin:14px auto 24px; font-size:clamp(36px,4.2vw,54px); line-height:1.4; letter-spacing:0; }
+.about-sinhala-copy { max-width:850px; margin:0 auto 16px; color:#5f6878; font-size:17px; line-height:1.95; }
+.about-sinhala-cta { margin:20px auto 0; }
+.about-sinhala-cta .button { min-height:56px; max-width:100%; padding:12px 24px; line-height:1.7; text-align:center; box-shadow:0 10px 24px rgba(46,127,236,.2); }
+.about-hero > * { animation:about-rise .65s ease-out both; }
+.about-hero > :nth-child(2) { animation-delay:.08s; }
+.about-hero > :nth-child(3) { animation-delay:.16s; }
+.about-hero > :nth-child(4) { animation-delay:.24s; }
+.about-hero > :nth-child(5) { animation-delay:.32s; }
+.about-hero > :nth-child(6) { animation-delay:.4s; }
+@keyframes about-rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
 .legal-hero { padding-bottom:30px; }
 .legal-content { max-width:900px; padding-bottom:100px; color:#434a57; font-size:16px; line-height:1.75; }
 .legal-content section { margin-top:32px; }
@@ -175,6 +189,33 @@ img { display:block; max-width:100%; }
 .inner-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding-bottom:100px; }
 .inner-cards article { min-height:180px; border:1px solid var(--line); border-radius:16px; padding:24px; }
 .inner-cards p { color:var(--muted); line-height:1.7; }
+.about-cards { padding-bottom:86px; }
+.about-cards article { min-height:230px; padding:28px 24px; text-align:center; background:rgba(255,255,255,.78); box-shadow:0 8px 26px rgba(20,24,35,.045); transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease; animation:about-rise .65s ease-out both; }
+.about-cards article:nth-child(2) { animation-delay:.1s; }
+.about-cards article:nth-child(3) { animation-delay:.2s; }
+.about-cards article:hover { transform:translateY(-5px); border-color:rgba(46,127,236,.38); box-shadow:0 16px 34px rgba(20,24,35,.1); }
+.about-card-number { width:46px; height:46px; display:grid; place-items:center; margin:0 auto 18px; border-radius:50%; color:#2e7fec; background:#edf5ff; font-size:13px; font-weight:800; }
+.about-cards h2 { margin:0 0 12px; font-size:21px; }
+.about-cards p { max-width:320px; margin:0 auto; }
+.google-reviews { padding-bottom:100px; }
+.google-reviews-header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:22px; }
+.google-reviews-header h2 { margin:8px 0 0; font-size:36px; letter-spacing:-1.5px; }
+.about-reviews { text-align:center; }
+.about-reviews .google-reviews-header { align-items:center; flex-direction:column; }
+.about-reviews .section-kicker { margin-bottom:0; }
+.google-maps-embed { height:460px; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--soft); }
+.google-maps-embed iframe { width:100%; height:100%; border:0; }
+.google-review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:20px; }
+.google-review-card { min-height:180px; display:flex; flex-direction:column; align-items:center; border:1px solid var(--line); border-radius:16px; padding:22px; background:#fff; text-align:center; transition:transform .24s ease,box-shadow .24s ease; }
+.google-review-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(20,24,35,.09); }
+.google-review-stars { color:#f5a623; font-size:16px; letter-spacing:2px; }
+.google-review-card p { margin:14px 0 20px; color:#434a57; font-size:14px; line-height:1.65; }
+.google-review-author { margin-top:auto; font-size:13px; font-weight:700; }
+.google-review-source { margin-top:4px; color:var(--muted); font-size:12px; }
+.google-reviews-link { display:inline-flex; align-items:center; gap:8px; color:#246ed2; font-size:14px; font-weight:700; }
+.google-reviews-link:hover { text-decoration:underline; text-underline-offset:3px; }
+.google-reviews-note { margin:14px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }
+.google-reviews-note a { color:#246ed2; text-decoration:underline; text-underline-offset:3px; }
 .form-layout { display:grid; grid-template-columns:.7fr 1.3fr; gap:70px; padding-bottom:100px; }
 .form-layout aside { padding:24px; background:var(--soft); border-radius:16px; height:max-content; }
 .form-layout aside h2 { font-size:17px; margin-top:22px; }
@@ -197,8 +238,8 @@ img { display:block; max-width:100%; }
 .detail-price { display:block; font-size:24px; margin-bottom:20px; }
 .stock { color:#25843a!important; }
 .inner-status { min-height:500px; display:grid; place-items:center; }
-@media(max-width:900px){.inner-cards{grid-template-columns:1fr}.form-layout{grid-template-columns:1fr}.product-detail{grid-template-columns:1fr}.detail-gallery{height:420px}}
-@media(max-width:560px){.shop-page h1,.inner-hero h1{font-size:38px}.shop-tools{flex-direction:column}.shop-tools input{width:100%}.shop-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr}.contact-form label{grid-column:1!important}.inner-hero{padding-top:55px}.product-detail{gap:30px}.detail-gallery{height:330px}.detail-copy h1{font-size:38px}}
+@media(max-width:900px){.inner-cards{grid-template-columns:1fr}.about-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.about-cards article:last-child,.about-reviews .google-review-card:last-child{grid-column:1/-1;width:min(100%,520px);justify-self:center}.google-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-layout{grid-template-columns:1fr}.product-detail{grid-template-columns:1fr}.detail-gallery{height:420px}}
+@media(max-width:560px){.shop-page h1,.inner-hero h1{font-size:38px}.about-hero{padding-top:58px;padding-bottom:58px}.about-sinhala h1{font-size:32px;line-height:1.5}.about-sinhala-copy{font-size:15px;line-height:1.9}.about-sinhala-cta .button{width:100%;padding:12px 16px}.about-cards{grid-template-columns:1fr;padding-bottom:64px}.about-cards article,.about-cards article:last-child,.about-reviews .google-review-card:last-child{grid-column:auto;width:100%;min-height:0}.google-review-grid{grid-template-columns:1fr}.shop-tools{flex-direction:column}.shop-tools input{width:100%}.shop-grid{grid-template-columns:1fr}.contact-form{grid-template-columns:1fr}.contact-form label{grid-column:1!important}.inner-hero{padding-top:55px}.google-reviews-header{align-items:flex-start;flex-direction:column}.google-reviews-header h2{font-size:30px}.google-reviews{padding-bottom:72px}.google-maps-embed{height:380px}.product-detail{gap:30px}.detail-gallery{height:330px}.detail-copy h1{font-size:38px}}
 
 .login-page{min-height:100vh;display:grid;place-items:center;background:var(--soft)}
 .login-card{width:min(400px,calc(100% - 32px));border:1px solid var(--line);border-radius:18px;background:#fff;padding:32px;display:flex;flex-direction:column;gap:18px}
